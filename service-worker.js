@@ -1,4 +1,4 @@
-const CACHE = 'mahjong-v17';
+const CACHE = 'mahjong-v18';
 
 const BYPASS_HOSTS = [
   'cdn.jsdelivr.net',
