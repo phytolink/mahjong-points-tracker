@@ -2,10 +2,9 @@ const router = require('express').Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const { OAuth2Client } = require('google-auth-library');
-const { PrismaClient } = require('@prisma/client');
 const { body, validationResult } = require('express-validator');
 
-const prisma = new PrismaClient();
+const prisma = require('../db');
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 function makeToken(user) {

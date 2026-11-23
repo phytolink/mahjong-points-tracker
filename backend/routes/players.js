@@ -1,8 +1,7 @@
 const router = require('express').Router();
-const { PrismaClient } = require('@prisma/client');
 const requireAuth = require('../middleware/requireAuth');
 
-const prisma = new PrismaClient();
+const prisma = require('../db');
 
 // Rename a player name across all user sessions
 router.post('/rename', requireAuth, async (req, res) => {

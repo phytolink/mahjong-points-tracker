@@ -1,6 +1,5 @@
 const router = require('express').Router();
-const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const prisma = require('../db');
 
 // In-memory emoji reactions (ephemeral — expire after 10s)
 const reactionStore = {}; // sessionId -> [{emoji, ts}]

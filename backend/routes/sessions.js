@@ -1,8 +1,7 @@
 const router = require('express').Router();
-const { PrismaClient } = require('@prisma/client');
 const requireAuth = require('../middleware/requireAuth');
 
-const prisma = new PrismaClient();
+const prisma = require('../db');
 
 // Sync (create or update) a session
 router.post('/', requireAuth, async (req, res) => {
