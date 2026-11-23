@@ -45,17 +45,16 @@ Actual players: ${players.map((p, i) => `${i}=${p}`).join(', ')}
 Actual transcript: "${transcript}"
 Actual answer:`;
 
+  // Covers the whole exchange (headers AND body read), and is always cleared.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 60000);
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-
     const r = await fetch(`${OLLAMA_HOST}/api/generate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ model: MODEL, prompt, stream: false, format: 'json' }),
       signal: controller.signal,
     });
-    clearTimeout(timeout);
 
     if (!r.ok) return res.status(503).json({ error: 'Ollama unavailable' });
 
@@ -86,6 +85,8 @@ Actual answer:`;
   } catch (e) {
     console.error('[ai] parse-round error:', e.message);
     res.status(503).json({ error: 'AI unavailable: ' + e.message });
+  } finally {
+    clearTimeout(timeout);
   }
 });
 
