@@ -33,4 +33,5 @@ model GameSession {
   updatedAt DateTime @updatedAt
 
   @@index([userId])
+  @@index([userId, startedAt])
 }
